@@ -171,12 +171,17 @@ func HandleRegister(c *gin.Context) {
 }
 
 func getNextLecturerID() int {
-	var maxID int
+	var maxID sql.NullInt64
 	err := db.QueryRow("SELECT MAX(lecturer_id) FROM lecturers").Scan(&maxID)
 	if err != nil {
+		log.Printf("Error getting max lecturer_id: %v", err)
 		return 1
 	}
-	return maxID + 1
+	if !maxID.Valid {
+		// Таблица пуста, возвращаем первый ID
+		return 1
+	}
+	return int(maxID.Int64) + 1
 }
 
 func ShowDashboard(c *gin.Context) {

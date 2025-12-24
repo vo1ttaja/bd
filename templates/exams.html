@@ -13,7 +13,8 @@
         <div class="exams-header">
             <h1>🎓 Управление экзаменами</h1>
             <div class="user-info">
-                <a href="/dashboard" class="btn btn-secondary">📊 Назад в дашборд</a>
+                <a href="/about" class="btn btn-info">👤 Об авторе</a>
+                <a href="/dashboard" class="btn btn-secondary">📊 Главное меню</a>
                 <a href="/logout" class="btn btn-danger">🚪 Выйти</a>
             </div>
         </div>
@@ -232,10 +233,12 @@
             body: JSON.stringify(data)
         })
             .then(response => {
-                if (!response.ok) {
-                    throw new Error('Ошибка сервера');
-                }
-                return response.json();
+                return response.json().then(jsonData => {
+                    if (!response.ok) {
+                        throw new Error(jsonData.error || 'Ошибка сервера');
+                    }
+                    return jsonData;
+                });
             })
             .then(data => {
                 if (data.error) {
